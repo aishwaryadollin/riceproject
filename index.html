@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiceVision - Rice Classification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">RiceVision</h1>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#classification">Classification</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><button onclick="openLogin()">Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <h1>Welcome to RiceVision</h1>
+
+        <p>
+            AI-Based Rice and Cereal Grain Classification
+        </p>
+
+        <p>
+            Identify rice varieties using deep learning technology.
+        </p>
+
+        <a href="#classification" class="main-btn">
+            Get Started
+        </a>
+    </section>
+
+    <!-- Classification Section -->
+    <section id="classification" class="section">
+        <h2>Rice Image Classification</h2>
+
+        <p>Upload an image of rice grains to identify its category.</p>
+
+        <div class="upload-box">
+
+            <input type="file" id="imageInput"
+                   accept="image/*" onchange="previewImage()">
+
+            <img id="preview" alt="Rice image preview">
+
+            <button onclick="predictRice()" class="main-btn">
+                Predict Rice Category
+            </button>
+
+            <h3 id="result">
+                Your prediction will appear here.
+            </h3>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>About RiceVision</h2>
+
+        <p>
+            RiceVision is an image-based rice and cereal-grain
+            classification project using RiceMSF-Net.
+            The model identifies 15 categories through
+            deep feature extraction and channel attention.
+        </p>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="section">
+        <h2>RiceMSF-Net Architecture</h2>
+
+        <p>
+            RiceVision uses MobileNetV3-Small as its
+            feature extraction backbone.
+        </p>
+
+        <div class="architecture">
+            <div>Input Image</div>
+            <div>MobileNetV3-Small</div>
+            <div>Multi-Scale Feature Extraction</div>
+            <div>Channel Attention</div>
+            <div>Global-Local Feature Fusion</div>
+            <div>Classification Output</div>
+        </div>
+    </section>
+
+    <!-- Performance Section -->
+    <section class="section">
+        <h2>Model Performance</h2>
+
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>97.74%</h3>
+                <p>Test Accuracy</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>94.07%</h3>
+                <p>Macro F1-Score</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>97.61%</h3>
+                <p>Weighted F1-Score</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>15</h3>
+                <p>Rice Categories</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Popup -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+
+            <h2>Login to RiceVision</h2>
+
+            <input type="email" placeholder="Enter Email">
+
+            <input type="password" placeholder="Enter Password">
+
+            <button onclick="alert('Demo login only')">
+                Login
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>RiceVision | RiceMSF-Net Project</p>
+        <p>AI-Based Rice and Cereal Grain Classification</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
